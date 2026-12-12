@@ -20,10 +20,10 @@ classifiers = [
     "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-    "fastapi==0.141.1",
-    "uvicorn==0.52.1",
-    "pandas==3.0.1",
-    "numpy==2.3.5",
+    "fastapi==0.166.0",
+    "uvicorn==0.56.0",
+    "pandas==3.1.2",
+    "numpy==2.5.5",
 ]
 
 [project.scripts]
@@ -44,16 +44,16 @@ greeninvest-migrate-city-profiles = "greeninvest.cli.migrate_city_monthly_profil
 
 [project.optional-dependencies]
 legacy = [
-    "streamlit==1.59.2",
+    "streamlit==1.68.0",
     "plotly==6.9.0",
     "pyarrow==24.0.0",
 ]
 dev = [
-    "pytest==9.0.3",
-    "ruff==0.12.4",
-    "mypy==1.17.0",
-    "httpx==0.28.1",
-    "streamlit==1.59.2",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "mypy==1.20.2",
+    "httpx==0.29.0",
+    "streamlit==1.68.0",
     "plotly==6.9.0",
     "pyarrow==24.0.0",
 ]
