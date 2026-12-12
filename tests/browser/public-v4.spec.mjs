@@ -152,6 +152,8 @@ test("homepage clearly offers both consumer journeys", async ({ page }) => {
   expect(await page.locator(".impact-kpi p").first().evaluate(
     (element) => Number.parseFloat(getComputedStyle(element).fontSize),
   )).toBeGreaterThanOrEqual(14);
+  await expect(page.getByRole("img", { name: "Needs review: 28.6 percent" })).toContainText("24 · 28.6%");
+  await expect(page.getByRole("img", { name: "Install: 59.5 percent" })).toContainText("50 · 59.5%");
   await expect(page.getByRole("img", { name: "Yes: 50 percent" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Partly: 33 percent" })).toBeVisible();
   await expect(page.getByRole("img", { name: "No: 17 percent" })).toBeVisible();
@@ -267,6 +269,7 @@ test("guided recommendation keeps constraints visible and returns evidence", asy
   expect(monthly.reduce((total, value) => total + value, 0) / 12).toBeCloseTo(800, 0);
   await page.getByRole("button", { name: /Continue/ }).click();
   await expect(page.getByRole("heading", { name: "What should your bill become?" })).toBeVisible();
+  await expect(page.getByLabel("Current average monthly bill")).toHaveValue("");
   await page.locator(".tariff-details summary").click();
   await expect(page.locator(".tariff-details tbody tr")).toHaveCount(9);
   await expect(page.getByText(/Actual bills may also include taxes/)).toBeVisible();

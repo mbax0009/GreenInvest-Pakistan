@@ -33,7 +33,7 @@ function updatedLabel(value: string | null): string {
 function outcomeLabel(label: string): string {
   const normalized = label.toUpperCase();
   if (normalized === "INSTALL") return "Install";
-  if (normalized === "CONDITIONAL") return "Proceed after checks";
+  if (normalized === "CONDITIONAL") return "Needs review";
   if (normalized === "DO NOT INSTALL") return "Do not install";
   return label.replaceAll("_", " ");
 }
@@ -53,9 +53,13 @@ function DistributionCard({ title, description, rows, expectedLabels, empty = "N
     <div><h3>{title}</h3><p>{description}</p></div>
     {total > 0 ? <div className="impact-bars">{visibleRows.map((row) => {
       const rowPercent = row.value / total * 100;
-      return <div className="impact-bar" role="img" key={row.label} aria-label={`${outcomeLabel(row.label)}: ${Math.round(rowPercent)} percent`}>
-        <div><span>{outcomeLabel(row.label)}</span><b>{Math.round(rowPercent)}%</b></div>
-        <i><span style={{ width: `${rowPercent === 0 ? 0 : Math.max(3, rowPercent)}%` }} /></i>
+      const outcome = expectedLabels?.includes("INSTALL");
+      const percent = outcome && rowPercent > 0 && rowPercent < 0.1 ? "<0.1" :
+        outcome && rowPercent > 99.9 && rowPercent < 100 ? ">99.9" :
+        outcome ? Number(rowPercent.toFixed(1)) : Math.round(rowPercent);
+      return <div className="impact-bar" role="img" key={row.label} aria-label={`${outcomeLabel(row.label)}: ${percent} percent`}>
+        <div><span>{outcomeLabel(row.label)}</span><b>{outcome && <>{number(row.value)} · </>}{percent}%</b></div>
+        <i><span style={{ width: `${rowPercent}%` }} /></i>
       </div>;
     })}</div> : <p className="impact-empty">{empty}</p>}
   </article>;
@@ -143,7 +147,7 @@ export function ImpactDashboard() {
 
     <div className="atlas-impact-section-heading"><span>02 / Decisions & feedback</span><h2>What the records tell us.</h2><p>Recommendation shares and optional responses, with each measure kept in context.</p></div>
     <section className="impact-grid" aria-label="Analysis distributions">
-      <DistributionCard title="Recommendation outcomes" description="Percentage of recorded calculations in each recommendation category." rows={data.distributions.verdicts} expectedLabels={["INSTALL", "CONDITIONAL", "DO NOT INSTALL"]} />
+      <DistributionCard title="Recommendation outcomes" description="All recorded calculations, including earlier versions. Needs review includes conditional, uncertain and incomplete assessments." rows={data.distributions.verdicts} expectedLabels={["INSTALL", "CONDITIONAL", "DO NOT INSTALL"]} />
       <DistributionCard title="Residential and commercial" description="Property categories are grouped to avoid exposing small individual profiles." rows={data.distributions.customer_segments} />
       <DistributionCard title="Cities represented" description="Percentage within the most represented selected cities. No street address or location tracking is collected." rows={data.distributions.cities} />
       <DistributionCard title="Selected solar capacity" description={`${number(totals.selected_solar_kw)} kW across selected plans, grouped by capacity share.`} rows={data.distributions.solar_capacity_bands} />

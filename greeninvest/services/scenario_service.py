@@ -638,6 +638,7 @@ def build_analysis_bundle(
     bill_reconciliation = (
         reconcile_actual_bill(config, primary_evaluation.plan)
         if primary_evaluation is not None
+        and config.current_average_monthly_bill_pkr > 0
         else None
     )
     backup_ladder = (

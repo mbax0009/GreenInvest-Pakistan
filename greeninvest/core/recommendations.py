@@ -164,7 +164,7 @@ def build_decision(
             "Keep the battery only for a verified backup requirement, or compare a smaller battery."
         )
 
-    while len(risks) < 3:
+    if len(risks) < 3:
         risks.append(
             "The monthly screening model does not represent hourly load, shading measurements, or installer design."
         )
@@ -1173,10 +1173,6 @@ def build_v3_decision(
         overall = OverallVerdict.NO
         code = "FINANCIALLY_UNJUSTIFIED"
         headline = "The compliant plan is not financially justified"
-    elif confidence.overall.level == "Low":
-        overall = OverallVerdict.YES_WITH_CONDITIONS
-        code = "COMBINED_PLAN_FOUND_WITH_CONDITIONS"
-        headline = "Install solar after resolving the material evidence gaps"
     else:
         overall = OverallVerdict.YES
         code = "COMBINED_PLAN_FOUND"
@@ -1204,7 +1200,7 @@ def build_v3_decision(
         confidence.tariff.improvement,
         confidence.backup_model.improvement,
     ]
-    while len(risks) < 3:
+    if len(risks) < 3:
         risks.append(
             "The monthly model cannot verify hourly dispatch, outage timing, or installer design."
         )

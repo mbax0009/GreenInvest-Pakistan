@@ -129,3 +129,16 @@ def test_impact_api_reports_disabled_storage_honestly(monkeypatch) -> None:
         "message": "Anonymous impact collection is not configured on this deployment.",
         "recorded": False,
     }
+
+
+def test_verdict_labels_are_stable_when_an_event_is_forwarded():
+    for raw, expected in [
+        ("YES", "INSTALL"),
+        ("YES, WITH CONDITIONS", "CONDITIONAL"),
+        ("MAYBE", "CONDITIONAL"),
+        ("NOT ENOUGH INFORMATION", "CONDITIONAL"),
+        ("NO", "DO NOT INSTALL"),
+        ("NO FEASIBLE COMBINED PLAN", "DO NOT INSTALL"),
+    ]:
+        assert impact_service._verdict_group(raw) == expected
+        assert impact_service._verdict_group(expected) == expected

@@ -305,3 +305,51 @@ def test_incomplete_quote_is_not_labelled_good(reference_data) -> None:
     assert assessment is not None
     assert InstallerQuoteIssue.INCOMPLETE in assessment.issues
     assert assessment.status == ComponentStatus.INCOMPLETE
+
+
+def test_market_pricing_can_pass_but_material_bill_gap_requires_review(reference_data):
+    from greeninvest.core.bill_reconciliation import reconcile_actual_bill
+    from greeninvest.core.decision_domains import build_overall_consumer_decision
+    from greeninvest.core.models import PlanConfig
+
+    cities, costs = reference_data
+    config = PlanConfig(
+        monthly_consumption_kwh=(800.0,) * 12,
+        quick_monthly_consumption_kwh=(800.0,) * 12,
+        equipment_pricing_mode="average",
+        current_average_monthly_bill_pkr=0,
+    )
+    bundle = build_analysis_bundle(config, cities, costs)
+    decision = bundle.decision
+    assert decision.overall_verdict == OverallVerdict.YES
+    assert decision.consumer_decision.status.value == "YES"
+    assert not decision.consumer_decision.conditions
+    assert bundle.bill_reconciliation is None
+    evaluation = bundle.plan_contract.primary_evaluation
+    assert evaluation and evaluation.priced
+    assert evaluation.all_mandatory_constraints_met
+
+    def assess(bill, choice=evaluation):
+        updated = replace(config, current_average_monthly_bill_pkr=bill)
+        return build_overall_consumer_decision(
+            updated,
+            bundle.recommendations,
+            choice,
+            bundle.confidence,
+            bundle.sizing,
+            bundle.solar_only,
+            bundle.selected_with_battery,
+            bundle.retained_evaluations,
+            bundle.bill_target,
+            None,
+            reconcile_actual_bill(updated, evaluation.plan),
+        )
+
+    matched = evaluation.plan.first_year_bill_before_pkr / 12
+    assert assess(matched).status.value == "YES"
+    mismatch = assess(matched * 2)
+    assert mismatch.status.value == "YES, WITH CONDITIONS"
+    assert any("entered bill" in reason for reason in mismatch.conditions)
+    provisional = assess(matched, replace(evaluation, price_confidence="Low"))
+    assert provisional.status.value == "YES, WITH CONDITIONS"
+    assert any("price" in reason for reason in provisional.conditions)

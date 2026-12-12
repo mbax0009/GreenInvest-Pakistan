@@ -1,7 +1,7 @@
 # Screening methodology
 
 GreenInvest v4 is a public web application backed by the independently
-versioned `3.1.3-screening` calculation contract. It models twelve months and
+versioned `3.1.4-screening` calculation contract. It models twelve months and
 returns the main answer first, followed by battery and backup, bills and energy,
 and downloadable evidence. Every result includes the selected inputs, source
 labels, versions, decision rules, loss assumptions, confidence, and limitations.

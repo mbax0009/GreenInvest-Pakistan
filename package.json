@@ -1,7 +1,7 @@
 {
   "name": "greeninvest-pakistan",
   "private": true,
-  "version": "4.8.1",
+  "version": "4.8.2",
   "scripts": {
     "dev": "pnpm --filter @greeninvest/web dev",
     "build": "pnpm --filter @greeninvest/web build",

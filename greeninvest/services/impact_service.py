@@ -137,9 +137,9 @@ def _customer_segment(customer_type: str) -> str:
 
 def _verdict_group(verdict: str) -> str:
     normalized = verdict.strip().upper().replace("-", "_").replace(" ", "_")
-    if normalized == "YES":
+    if normalized in {"YES", "INSTALL"}:
         return "INSTALL"
-    if normalized == "NO" or "NO_FEASIBLE" in normalized:
+    if normalized in {"NO", "DO_NOT_INSTALL"} or "NO_FEASIBLE" in normalized:
         return "DO NOT INSTALL"
     return "CONDITIONAL"
 

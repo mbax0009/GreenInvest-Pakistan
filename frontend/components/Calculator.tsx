@@ -117,7 +117,7 @@ const initialInput: CalculationInput = {
   decision_mode: "Recommend a system for me",
   monthly_consumption_kwh: seasonalMonthly(600, "Household"),
   quick_monthly_consumption_kwh: seasonalMonthly(600, "Household"),
-  current_average_monthly_bill_pkr: 33000,
+  current_average_monthly_bill_pkr: 0,
   bill_target_mode: "Reduce as much as financially sensible",
   bill_target_requirement_mode: "informational",
   target_average_monthly_bill_pkr: 20000,
@@ -371,7 +371,7 @@ function PlanComparisonCard({ label, role, plan }: { label: string; role: string
   return <article className="plan-card"><span>{role}</span><h3>{label}</h3><strong>{plan.system_size_kw.toFixed(1)} kW solar{plan.battery_size_kwh > 0 ? ` + ${plan.battery_size_kwh.toFixed(1)} kWh battery` : ""}</strong><dl><div><dt>Upfront</dt><dd>{money(plan.upfront_cost_pkr)}</dd></div><div><dt>Future bill</dt><dd>{plan.bill_after_solar_pkr === undefined ? "Not available" : `${money(plan.bill_after_solar_pkr / 12)}/month`}</dd></div><div><dt>Cash NPV</dt><dd>{money(plan.cash_npv_pkr)}</dd></div><div><dt>Payback</dt><dd>{plan.simple_payback_years === null ? "Beyond horizon" : `${plan.simple_payback_years.toFixed(1)} years`}</dd></div></dl></article>;
 }
 
-function ResultView({ result, onEdit, analysisId, analysisEvent, collectionEnabled }: { result: CalculationResult; onEdit: () => void; analysisId: string | null; analysisEvent: ImpactAnalysisEvent | null; collectionEnabled: boolean | null }) {
+function ResultView({ currentModel, result, onEdit, analysisId, analysisEvent, collectionEnabled }: { currentModel?: string; result: CalculationResult; onEdit: () => void; analysisId: string | null; analysisEvent: ImpactAnalysisEvent | null; collectionEnabled: boolean | null }) {
   const [tab, setTab] = useState<ResultTab>("decision");
   const [sensitivity, setSensitivity] = useState<SensitivityResult | null>(null);
   const [uncertainty, setUncertainty] = useState<UncertaintyResult | null>(null);
@@ -464,16 +464,26 @@ function ResultView({ result, onEdit, analysisId, analysisEvent, collectionEnabl
       </aside>
       <div className="atlas-report-content" id="report-chapter" tabIndex={-1}>
       {tab === "decision" && <>
+    {currentModel && report.model_version !== currentModel && <div className="studio-diagnostic-note"><ShieldIcon/><p>This saved report uses an earlier decision model. <button type="button" className="text-button" onClick={onEdit}>Review inputs and recalculate</button> to use the current checks.</p></div>}
     <div className="atlas-overview-heading"><span>Your recommended pathway</span><span>{String(report.configuration.city ?? "Pakistan")}</span></div>
     <article className={`verdict verdict-${tone}`}>
       <div className="verdict-summary"><span className="eyebrow eyebrow-light"><i />Your overall decision</span>
-        <strong className="verdict-word">{verdict}</strong>
+        <strong className="verdict-word">{verdict === "YES" ? "INSTALL" : verdict === "NO" ? "DO NOT INSTALL" : verdict}</strong>
         <h2>{consumer?.headline ?? report.decision.headline}</h2>
         <p>{report.decision.recommended_configuration}</p>
       </div>
       <div className="verdict-next"><span>Recommended next step</span><p>{consumer?.recommended_action ?? report.decision.recommended_action}</p></div>
     </article>
 
+    {verdict.includes("CONDITION") && !!consumer?.conditions?.length && <section className="verdict-checks" aria-label="Conditions to resolve">
+      <h3>What needs checking</h3>
+      <ul>{consumer.conditions.map((reason,i) => <li key={i}>{reason}</li>)}</ul>
+    </section>}
+    {verdict === "YES" && <section className="verdict-checks positive">
+      <h3>Why this plan qualifies</h3>
+      <p>{asText(consumer?.solar_decision?.explanation,"The plan meets the active screening requirements.")}</p>
+      <p>Evidence confidence · {report.decision.confidence_level}. Check the site and final installed price before committing.</p>
+    </section>}
     {diagnosticOnly && <div className="studio-diagnostic-note"><ShieldIcon /><p><b>No primary recommendation meets the active requirements.</b> Any configuration shown below is a diagnostic comparison, not a compliant installation recommendation. Review the failed constraints before proceeding.</p></div>}
     <InverterSizingSummary plan={plan} diagnosticOnly={diagnosticOnly} />
 
@@ -527,6 +537,7 @@ function ResultView({ result, onEdit, analysisId, analysisEvent, collectionEnabl
       {report.bill_target && <article className={`bill-target ${report.bill_target.target_met === false ? "warning" : "good"}`}><div><StatusBadge value={report.bill_target.target_met === null ? "Informational" : report.bill_target.target_met ? "Target met" : "Target not met"} /><h3>{report.bill_target.target_metric ?? "Bill outcome"}</h3><p>{report.bill_target.shortfall_message || report.bill_target.battery_impact}</p></div><dl><div><dt>Evaluated bill</dt><dd>{money(report.bill_target.evaluated_bill_pkr)}</dd></div><div><dt>Actual modeled average</dt><dd>{money(report.bill_target.actual_average_bill_pkr)}</dd></div><div><dt>Actual modeled peak</dt><dd>{money(report.bill_target.actual_peak_bill_pkr)}{report.bill_target.peak_month ? ` · ${report.bill_target.peak_month}` : ""}</dd></div>{report.bill_target.additional_budget_needed_pkr !== null && <div><dt>Additional budget</dt><dd>{money(report.bill_target.additional_budget_needed_pkr)}</dd></div>}</dl></article>}
       {monthlyBills.length > 0 && <ChartCard title="Utility bill before and after solar" description="The gap is modeled bill reduction, not a guaranteed saving."><BillChart data={monthlyBills} /></ChartCard>}
       <div className="tariff-warning"><ShieldIcon /><div><b>Expect additional utility charges</b><p>Taxes, fuel-price and quarterly adjustments, duties, surcharges, service charges, arrears and other regulatory items may be added to your bill unless you entered them manually.</p></div></div>
+      {!report.bill_reconciliation && !diagnosticOnly && <p className="pricing-source-note">No actual bill was compared. The baseline uses your electricity units and tariff.</p>}
       {report.bill_reconciliation && <article className={`reconciliation ${report.bill_reconciliation.material_gap ? "warning" : "good"}`}><div><span>Bill cross-check</span><h3>{report.bill_reconciliation.material_gap ? "Your entered bill and the tariff reconstruction differ materially" : "Your entered bill is reasonably aligned with the tariff reconstruction"}</h3><p>{asText(report.bill_reconciliation.warning)}</p></div><dl><div><dt>Entered</dt><dd>{money(report.bill_reconciliation.actual_bill_entered_pkr)}</dd></div><div><dt>Reconstructed</dt><dd>{money(report.bill_reconciliation.model_reconstructed_bill_pkr)}</dd></div><div><dt>Gap</dt><dd>{numberValue(report.bill_reconciliation.bill_reconstruction_gap_percent).toFixed(1)}%</dd></div></dl></article>}
       <FinancialCalculationDetails report={report} />
     </div>}
@@ -708,6 +719,8 @@ export function Calculator() {
 
   async function calculate() {
     if (job) return;
+    if (input.bill_target_mode === "Target bill-reduction percentage" && input.current_average_monthly_bill_pkr <= 0)
+      return setError("Enter a current monthly bill in Bill goal to calculate a percentage reduction.");
     if (detailed && !inventory.yearly) return setError("Add a current appliance in Electricity use or select a bill-based estimate.");
     if (detailed && input.backup_requirement_mode !== "not_required" && !inventory.running)
       return setError("Mark at least one appliance to keep on during outages, or turn off backup in Design limits.");
@@ -825,7 +838,7 @@ export function Calculator() {
     setResult(null);
     window.history.replaceState(null, "", `?mode=${mode}`);
   }
-  if (result) return <WorkspaceShell hasResult><ReportBoundary edit={editInputs}><ResultView result={result} analysisId={analysisId} analysisEvent={impactEvent} collectionEnabled={impactCollectionEnabled} onEdit={editInputs}/></ReportBoundary></WorkspaceShell>;
+  if (result) return <WorkspaceShell hasResult><ReportBoundary edit={editInputs}><ResultView currentModel={meta?.model_version} result={result} analysisId={analysisId} analysisEvent={impactEvent} collectionEnabled={impactCollectionEnabled} onEdit={editInputs}/></ReportBoundary></WorkspaceShell>;
 
   const goToChapter = (next: Step) => {
     setStep(next);
@@ -911,7 +924,12 @@ function BillGoalStep({ input, update, updateBillTargetMode, meta }: { input: Ca
   const loadSchedule = category === "Commercial" ? meta?.tariff.commercial : meta?.tariff.industrial;
   return <div className="step-content">
     <div className="atlas-input-heading"><span>01</span><h2>Your current bill</h2></div>
-    <NumberField label="Current average monthly bill" value={input.current_average_monthly_bill_pkr} onChange={(value) => update("current_average_monthly_bill_pkr", value)} prefix="PKR" step={1000} />
+    <Field label="Current average monthly bill" note={input.bill_target_mode === "Target bill-reduction percentage" ? "Required for a percentage target." : "Optional. Leave blank to estimate from units and tariff. Enter a recent bill to check the estimate."}>
+      <div className="number-control"><b aria-hidden="true">PKR</b><input type="number" aria-label="Current average monthly bill" min={0} step="any"
+        placeholder="Use tariff estimate" value={input.current_average_monthly_bill_pkr || ""}
+        onChange={event => update("current_average_monthly_bill_pkr",Math.max(0,Number(event.target.value)||0))}/></div>
+    </Field>
+    {input.current_average_monthly_bill_pkr === 33000 && <p className="pricing-source-note">Earlier versions filled in PKR 33,000 as an example. Keep it only if it matches your bill. <button type="button" className="text-button" onClick={() => update("current_average_monthly_bill_pkr",0)}>Use tariff estimate</button></p>}
     <div className="atlas-input-heading"><span>02</span><h2>The outcome you want</h2></div>
     <Field label="What matters most?"><select value={input.primary_goal} onChange={(event) => update("primary_goal", event.target.value)}>{["Reduce electricity bill", "Fastest payback", "Maximise long-term savings", "Reduce export dependence", "Obtain backup during outages", "Remain within a fixed budget"].map((item) => <option key={item}>{item}</option>)}</select></Field>
     <Field label="Desired bill outcome"><select value={input.bill_target_mode} onChange={(event) => updateBillTargetMode(event.target.value)}>{["Reduce as much as financially sensible", "Target average monthly bill", "Target bill-reduction percentage", "Maximum acceptable peak-month bill", "I am not sure"].map((item) => <option key={item}>{item}</option>)}</select></Field>
@@ -960,7 +978,7 @@ function ReviewStep({ input, mode, averageUse, onEdit, expertOverrides }: { inpu
   const chapters: { step: Step; title: string; rows: [string, string][] }[] = [
     { step: 0, title: "Your property", rows: [["Location", `${input.city} · ${input.customer_type}`], ["Connection", `${category} · ${category === "Residential" ? input.residential_connection_phase : `${input.connection_load_kw} kW`}`], ...(mode === "quote" ? [["Installer proposal", `${input.selected_system_size_kw} kW solar · ${money(input.solar_quote_pkr)}`] as [string, string]] : [])] },
     { step: 1, title: "Electricity use", rows: [["Source",input.estimate_mode === DETAILED ? `Appliances · ${input.appliance_entries.length} entries` : "Bill estimate"], ["Monthly average", `${Math.round(averageUse).toLocaleString()} units`], ["Annual demand", `${Math.round(averageUse * 12).toLocaleString()} kWh`]] },
-    { step: 2, title: "Bill goal", rows: [["Current bill", `${money(input.current_average_monthly_bill_pkr)} / month`], ["Desired outcome", target], ["Primary priority", input.primary_goal]] },
+    { step: 2, title: "Bill goal", rows: [["Current bill", input.current_average_monthly_bill_pkr > 0 ? `${money(input.current_average_monthly_bill_pkr)} / month` : "Estimated from tariff"], ["Desired outcome", target], ["Primary priority", input.primary_goal]] },
     { step: 3, title: "Design limits", rows: [["Budget", `${money(input.budget_pkr)} · ${input.budget_requirement_mode.replaceAll("_", " ")}`], ["Roof / site", input.roof_area_m2 > 0 ? `${input.roof_area_m2.toLocaleString()} m² · ${input.usable_roof_percent}% usable` : "Not provided"], ["Outage backup", input.backup_requirement_mode === "not_required" ? "Not required" : `${input.backup_hours_required} hours · ${input.critical_load_kw} kW essential load`], ["Future growth",input.estimate_mode === DETAILED ? "By appliance" : `${input.future_additional_consumption_percent}%`]] },
     { step: 4, title: "Equipment pricing", rows: [["Price approach", input.equipment_pricing_mode === "tier" ? `Joint price band ${input.equipment_price_tier} / 5` : input.equipment_pricing_mode === "components" ? "Your component mix / entered rates" : input.equipment_pricing_mode === "catalogue" ? "Historical catalogue comparison" : "Current market average"], ["Price snapshot", input.market_snapshot_id || "Will load when pricing is visited"]] },
   ];

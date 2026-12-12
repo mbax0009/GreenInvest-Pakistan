@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img alt="GreenInvest 4.8.1" src="https://img.shields.io/badge/release-4.8.1-0E7658?style=flat-square">
+  <img alt="GreenInvest 4.8.2" src="https://img.shields.io/badge/release-4.8.2-0E7658?style=flat-square">
   <img alt="Pakistan-specific screening" src="https://img.shields.io/badge/market-Pakistan-F3C969?style=flat-square&labelColor=10251F">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1A7782?style=flat-square&logo=windows&logoColor=white">
   <img alt="Standalone Windows application" src="https://img.shields.io/badge/desktop-standalone-B7F43B?style=flat-square&labelColor=10251F">
@@ -83,6 +83,14 @@ Sensitivity and Monte Carlo run only when you choose to start them.
 <p align="center">
   <img src="assets/my-decision-inputs.png" alt="GreenInvest's six-chapter guided calculator with one chapter menu and a focused property form" width="100%">
 </p>
+
+## Understanding the decision
+
+The result explains which checks could change your recommendation. An ordinary
+market estimate can qualify for **Install**. Confidence appears separately.
+If you have a bill, enter it to compare the tariff estimate with your actual
+charges. The [decision rules](docs/consumer_decision_contract.md) describe
+the financial checks, equipment evidence and mandatory limits.
 
 ## Build a household inventory
 
@@ -230,7 +238,7 @@ warranties, utility treatment and complete payable bill.
 
 | Resource | Official location |
 | --- | --- |
-| Current release | [GreenInvest Pakistan 4.8.1](https://github.com/mbax0009/GreenInvest-Pakistan/releases/latest) |
+| Current release | [GreenInvest Pakistan 4.8.2](https://github.com/mbax0009/GreenInvest-Pakistan/releases/latest) |
 | Consumer tariff reference | [2026 residential, commercial, and industrial schedule](TARIFFS.md) |
 | Windows verification | [Installation and SHA-256 instructions](RELEASES.md) |
 | Product support | [Support guide](SUPPORT.md) |

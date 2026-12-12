@@ -465,3 +465,9 @@
 .catalogue-inverter-selection article + article { margin-top: 20px; }
 .catalogue-inverter-selection a { text-decoration: underline; }
 .catalogue-estimate-label { color: #785415; font-size: 14px; }
+
+.atlas-workspace .verdict-checks { margin-top:16px; padding:20px 24px; border-radius:14px; border-left:4px solid #ce8f2b; background:#fff7e6; color:var(--ink); }
+.atlas-workspace .verdict-checks.positive { background:#e3f1e5; border-color:var(--emerald); }
+.atlas-workspace .verdict-checks h3 { font-size:19px; margin:0; letter-spacing:-.025em; }
+.atlas-workspace .verdict-checks ul { padding-left:18px; margin:8px 0 0; }
+.atlas-workspace .verdict-checks :is(p,li) { font-size:15px; line-height:1.55; margin:6px 0 0; }

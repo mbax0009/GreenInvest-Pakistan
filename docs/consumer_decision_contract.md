@@ -2,7 +2,7 @@
 
 ## Product answer
 
-Every successful v4 API calculation runs the `3.1.0-screening` model contract
+Every successful v4 API calculation runs the `3.1.4-screening` model contract
 and creates an `OverallConsumerDecision` containing five independent domain results:
 
 1. `SolarDecision`
@@ -23,7 +23,7 @@ Allowed overall statuses are `YES`, `YES, WITH CONDITIONS`, `MAYBE`, `NO`,
 ## Overall hierarchy
 
 - `YES`: solar is worthwhile, relevant mandatory requirements for the proposed
-  action pass, and confidence is adequate.
+  action pass, and no material condition remains.
 - `YES, WITH CONDITIONS`: solar is worthwhile but a material condition remains,
   including unverified price, tariff evidence, quotation revision, or
   unaffordable full backup.
@@ -34,9 +34,24 @@ Allowed overall statuses are `YES`, `YES, WITH CONDITIONS`, `MAYBE`, `NO`,
 - `NOT ENOUGH INFORMATION`: essential solar-decision evidence is genuinely
   absent.
 
-For a backup-and-budget conflict with strong solar economics, the consumer
-summary is `YES, WITH CONDITIONS`; `combined_feasibility` separately remains
-`NO`.
+A missing mandatory-compliant plan remains terminal. A strong screening
+result can carry low evidence confidence when those limitations reflect
+common monthly or regional input assumptions. Confidence remains visible.
+For a low-confidence case, a 20% increase in upfront cost must leave positive
+cash NPV for both solar and the primary plan. This one-factor stress check
+follows the storage downside convention. It does not forecast prices or
+replace a quotation.
+
+A supported market rate or interpolation alone does not trigger a condition.
+An extrapolation, provisional range, weak cost evidence, missed backup target,
+missed budget or roof preference, or material bill mismatch still does.
+The web calculator starts with the current bill blank. Without a comparison
+bill, the estimate uses units and tariff and skips bill reconciliation.
+Percentage reduction targets need a positive bill baseline.
+
+The impact dashboard counts historical outcomes without rewriting earlier
+decisions. Its three stored groups combine conditional, uncertain and
+incomplete assessments under **Needs review**.
 
 ## Domain rules
 

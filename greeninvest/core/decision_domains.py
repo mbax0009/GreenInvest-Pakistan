@@ -20,6 +20,7 @@ from greeninvest.core.models import (
     PlanConfig,
     PlanResult,
     PriceSource,
+    PrimaryGoal,
     QuoteDecision,
     RecommendationBundle,
     RequirementMode,
@@ -48,6 +49,28 @@ def _evaluation_for(
         ),
         None,
     )
+
+
+def _weak_price(evaluation: CandidateEvaluation) -> bool:
+    # MARKET_RATE and ordinary interpolation both use INTERPOLATED_CATALOGUE.
+    # Look at the evidence behind that label, including each inverter.
+    return (
+        not evaluation.priced
+        or evaluation.price_source
+        in {PriceSource.RANGE_CATALOGUE, PriceSource.UNPRICED}
+        or evaluation.price_confidence.lower() not in {"medium", "moderate", "high"}
+        or any(
+            getattr(item, "extrapolated", False)
+            or getattr(item, "pricing_method", "") == "EXTRAPOLATED_REFERENCE"
+            for item in evaluation.price_evidence
+        )
+    )
+
+
+def _thin_margin(plan: PlanResult) -> bool:
+    # Same one-factor downside as the battery screen. This is a sensitivity
+    # check on initial cost only, not an assumed increase in the quotation.
+    return plan.cash_npv_pkr <= 0.20 * plan.upfront_cost_pkr
 
 
 def build_solar_decision(
@@ -82,18 +105,6 @@ def build_solar_decision(
         if reconciliation is not None
         else confidence.overall.level
     )
-    provisional_price = (
-        evaluation is None
-        or evaluation.price_source
-        in {
-            PriceSource.RANGE_CATALOGUE,
-            PriceSource.INTERPOLATED_CATALOGUE,
-            PriceSource.UNPRICED,
-        }
-        or evaluation.price_confidence == "Low"
-    )
-    low_confidence = financial_confidence == "Low" or provisional_price
-
     if evaluation is None or not evaluation.priced:
         status = DecisionStatus.NOT_ENOUGH_INFORMATION
         headline = "Solar energy was screened, but financial value is unavailable"
@@ -118,13 +129,18 @@ def build_solar_decision(
             "Solar may be worthwhile, but the estimated value is small or the "
             "payback is outside the preferred screening period."
         )
-    elif low_confidence:
+    elif _weak_price(evaluation):
         status = DecisionStatus.YES_WITH_CONDITIONS
-        headline = "Install solar after confirming size, bill inputs, and price"
-        explanation = (
-            "Solar materially reduces the bill and has positive estimated "
-            "financial value. Final capacity and cost require verified quotations."
-        )
+        headline = "Confirm the equipment price before proceeding"
+        explanation = "The price relies on a provisional range, extrapolation or low-confidence evidence. Obtain a quote for this exact size."
+    elif plan.first_year_bill_after_pkr >= plan.first_year_bill_before_pkr:
+        status = DecisionStatus.YES_WITH_CONDITIONS
+        headline = "Check the first-year bill"
+        explanation = "The projected first-year bill does not fall. Check usage and tariff assumptions before proceeding."
+    elif financial_confidence == "Low" and _thin_margin(plan):
+        status = DecisionStatus.YES_WITH_CONDITIONS
+        headline = "Verify the installed cost"
+        explanation = "The inputs have low confidence and a 20% higher upfront cost would erase the projected net value."
     else:
         status = DecisionStatus.YES
         headline = "Solar is worthwhile under the calculated assumptions"
@@ -169,7 +185,8 @@ def build_solar_decision(
             f"the primary {sizing.primary_objective_label or 'practical'} "
             f"recommendation is {primary_plan.system_size_kw:g} kW."
         ),
-        f"Pricing source: {price_source}; final quotation required.",
+        f"Pricing source: {price_source}. Confirm the final quotation.",
+        f"Cash NPV with a 20% higher upfront cost, other assumptions unchanged: {_pkr(plan.cash_npv_pkr - 0.2 * plan.upfront_cost_pkr)}.",
     ]
     if sizing.export_heavy_alternative_kw is not None:
         evidence.extend(
@@ -683,9 +700,29 @@ def build_overall_consumer_decision(
     )
     conditions: list[str] = []
     if solar.status == DecisionStatus.YES_WITH_CONDITIONS:
+        conditions.append(solar.explanation)
+    elif _weak_price(selected):
         conditions.append(
-            "Solar size, tariff reconstruction, and pricing require confirmation."
+            "Verify the installed price for the selected equipment. At least one cost is provisional or extrapolated."
         )
+    elif confidence.overall.level == "Low" and _thin_margin(primary_plan):
+        conditions.append(
+            "A 20% increase in the total installed cost would eliminate the combined plan’s estimated net value."
+        )
+    if (
+        config.budget_requirement_mode != RequirementMode.NOT_REQUIRED
+        and not selected.constraints.budget_limit_met
+    ):
+        conditions.append(
+            f"The plan exceeds your preferred budget by {_pkr(primary_plan.upfront_cost_pkr - config.budget_pkr)}."
+        )
+    if (
+        config.roof_requirement_mode != RequirementMode.NOT_REQUIRED
+        and not selected.constraints.roof_limit_met
+    ):
+        conditions.append("The selected size exceeds your stated usable roof area.")
+    if bill.status in {DecisionStatus.NO, DecisionStatus.PARTIAL}:
+        conditions.append("The estimated bill exceeds your selected bill target.")
     if backup.status == DecisionStatus.NO:
         conditions.append(
             f"The selected battery provides about {backup.achievable_hours:.2f} hours, "
@@ -703,7 +740,9 @@ def build_overall_consumer_decision(
         )
     if reconciliation is not None and reconciliation.material_gap:
         conditions.append(
-            "The simplified tariff model does not closely reproduce the entered bill."
+            f"Your entered bill is {_pkr(reconciliation.actual_bill_entered_pkr)} per month. "
+            f"The tariff estimate is {_pkr(reconciliation.model_reconstructed_bill_pkr)} "
+            f"({abs(reconciliation.bill_reconstruction_gap_percent):.1f}% difference). Check units, taxes and fixed charges."
         )
 
     if solar.status == DecisionStatus.NO:
@@ -718,6 +757,9 @@ def build_overall_consumer_decision(
     elif solar.status == DecisionStatus.NOT_ENOUGH_INFORMATION:
         overall = OverallDecisionStatus.NOT_ENOUGH_INFORMATION
         headline = "More information is needed before deciding on solar"
+    elif primary_plan.cash_npv_pkr <= 0 and config.primary_goal != PrimaryGoal.BACKUP:
+        overall = OverallDecisionStatus.NO
+        headline = "The combined investment has no positive lifecycle value"
     elif backup_budget_conflict:
         overall = OverallDecisionStatus.YES_WITH_CONDITIONS
         headline = (
@@ -731,22 +773,27 @@ def build_overall_consumer_decision(
         overall = OverallDecisionStatus.YES
         headline = "Proceed with the recommended solar plan"
 
-    next_steps = [
-        solar.action,
-        "Confirm the itemised scope, tariff, and equipment ratings.",
-        "Reconcile the simplified tariff model with the actual electricity bill.",
-        (
-            "Choose a practical backup level: solar only, current storage, "
-            "reduced critical load, phased storage, or full-target storage."
-        ),
-        "Enter actual battery and inverter product quotations before purchase.",
-    ]
+    next_steps = [solar.action]
+    if reconciliation is not None and reconciliation.material_gap:
+        next_steps.append("Reconcile the modelled bill with a recent electricity bill.")
+    if config.backup_requirement_mode != RequirementMode.NOT_REQUIRED:
+        next_steps.append(backup.action)
+    if primary_plan.battery_size_kwh > 0:
+        next_steps.append(
+            "Confirm battery and inverter ratings, warranty and installed price."
+        )
+    if config.decision_mode == DecisionMode.CHECK_INSTALLER_QUOTE:
+        next_steps.append(quote.action)
     recommended_action = (
         "Proceed with solar after obtaining verified quotations in the provisional "
         f"{solar.recommended_range_kw[0]:g}–{solar.recommended_range_kw[1]:g} kW "
         "range. Do not treat the selected battery as a full backup solution. "
         "Reduce backup duration or critical load, phase storage, or increase the budget."
         if solar.recommended_range_kw is not None and backup.status == DecisionStatus.NO
+        else "Review the costs and consider a smaller or less expensive system."
+        if overall == OverallDecisionStatus.NO
+        else "Review the checks below and recalculate with verified inputs."
+        if overall == OverallDecisionStatus.YES_WITH_CONDITIONS
         else solar.action
     )
     return OverallConsumerDecision(

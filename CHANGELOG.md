@@ -1,5 +1,14 @@
 # GreenInvest Pakistan changelog
 
+## [4.8.2] - 2026-12-12
+
+- Separate screening suitability from evidence confidence. Display specific
+  unresolved conditions and keep hard limits and weak price evidence active.
+- Remove the example bill from new drafts. Cross-check real bills only.
+- Show historical outcome counts and more precise percentages. Classify
+  forwarded install and do-not-install labels consistently.
+- Version the decision rules as 3.1.4-screening.
+
 ## [4.8.1] - 2026-12-12
 
 - Pin Next.js 16.4.5 for the shared web and Windows interface.
