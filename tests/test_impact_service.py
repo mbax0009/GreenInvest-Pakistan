@@ -142,3 +142,68 @@ def test_verdict_labels_are_stable_when_an_event_is_forwarded():
     ]:
         assert impact_service._verdict_group(raw) == expected
         assert impact_service._verdict_group(expected) == expected
+
+
+def test_public_outcome_reset_preserves_feedback_and_other_metrics(
+    monkeypatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("GREENINVEST_IMPACT_DB_PATH", str(tmp_path / "reset.db"))
+    cutoff = "2026-12-12T10:57:58+00:00"
+    monkeypatch.setenv("GREENINVEST_PUBLIC_VERDICTS_SINCE", cutoff)
+    monkeypatch.setattr(impact_service, "_utc_now", lambda: "2026-12-12T10:57:57+00:00")
+    assert impact_service.record_analysis(**event())
+    assert impact_service.record_feedback(
+        analysis_id="analysis-000000000001",
+        usefulness="yes",
+        considering_solar="yes",
+        improved_understanding="yes",
+        different_system_intent="yes",
+        comments="",
+        consent_anonymous_evaluation=True,
+    )
+    with TestClient(app) as client:
+        summary = client.get("/api/impact/summary").json()
+        assert summary["distributions"]["verdicts"] == []
+        assert summary["totals"]["feedback_responses"] == 1
+        monkeypatch.setattr(impact_service, "_utc_now", lambda: cutoff)
+        assert impact_service.record_analysis(
+            **{**event("analysis-000000000002"), "verdict": "YES"}
+        )
+        result = client.get("/api/impact/summary").json()
+    original = impact_service.impact_summary()
+    assert len(original["distributions"]["verdicts"]) == 2
+    assert result["distributions"].pop("verdicts") == [{"label": "INSTALL", "value": 1}]
+    original["distributions"].pop("verdicts")
+    assert result == original
+
+
+def test_central_outcome_reset_only_counts_new_decisions(monkeypatch) -> None:
+    from greeninvest.services import impact_supabase_service as central
+
+    monkeypatch.setenv("GREENINVEST_IMPACT_SUPABASE_URL", "https://reset.example")
+    monkeypatch.setenv("GREENINVEST_IMPACT_SUPABASE_SECRET_KEY", "test")
+    monkeypatch.setenv("GREENINVEST_PUBLIC_VERDICTS_SINCE", "2026-12-12T10:57:58+00:00")
+    original = {
+        "distributions": {
+            "verdicts": [
+                {"label": "CONDITIONAL", "value": 501},
+                {"label": "INSTALL", "value": 1},
+            ]
+        }
+    }
+    monkeypatch.setattr(central, "impact_summary", lambda _: original)
+    requests = []
+
+    def history(path):
+        requests.append(path)
+        assert (
+            "select=verdict&completed_at=lt.2026-12-12T10%3A57%3A58%2B00%3A00" in path
+        )
+        return [{"verdict": "CONDITIONAL"}] * (500 if path.endswith("offset=0") else 1)
+
+    monkeypatch.setattr(central, "_request", history)
+    for _ in range(2):
+        result = impact_service.public_impact_summary()
+        assert result["distributions"]["verdicts"] == [{"label": "INSTALL", "value": 1}]
+    assert len(requests) == 2
+    assert len(original["distributions"]["verdicts"]) == 2

@@ -152,8 +152,9 @@ test("homepage clearly offers both consumer journeys", async ({ page }) => {
   expect(await page.locator(".impact-kpi p").first().evaluate(
     (element) => Number.parseFloat(getComputedStyle(element).fontSize),
   )).toBeGreaterThanOrEqual(14);
-  await expect(page.getByRole("img", { name: "Needs review: 28.6 percent" })).toContainText("24 · 28.6%");
-  await expect(page.getByRole("img", { name: "Install: 59.5 percent" })).toContainText("50 · 59.5%");
+  await expect(page.getByRole("img", { name: "Needs review: 28.6 percent" }).locator("b")).toHaveText("28.6%");
+  await expect(page.getByRole("img", { name: "Install: 59.5 percent" }).locator("b")).toHaveText("59.5%");
+  await expect(page.getByRole("img", { name: "Do not install: 11.9 percent" }).locator("b")).toHaveText("11.9%");
   await expect(page.getByRole("img", { name: "Yes: 50 percent" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Partly: 33 percent" })).toBeVisible();
   await expect(page.getByRole("img", { name: "No: 17 percent" })).toBeVisible();

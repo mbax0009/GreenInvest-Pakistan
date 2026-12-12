@@ -387,6 +387,40 @@ def _empty_summary() -> dict[str, Any]:
     }
 
 
+def public_impact_summary() -> dict[str, Any]:
+    """Restart just the public verdict series without changing stored analyses."""
+    payload = impact_summary()
+    cutoff = os.getenv("GREENINVEST_PUBLIC_VERDICTS_SINCE", "").strip()
+    if not cutoff or not payload["distributions"].get("verdicts"):
+        return payload
+    if impact_supabase_service.configured():
+        earlier = impact_supabase_service.previous_verdicts(cutoff)
+        rows = [
+            {"label": row["label"], "value": row["value"] - earlier[row["label"]]}
+            for row in payload["distributions"]["verdicts"]
+            if row["value"] > earlier[row["label"]]
+        ]
+    else:
+        connection = _connect()
+        if connection is None:
+            return _empty_summary()
+        try:
+            rows = [
+                dict(row)
+                for row in connection.execute(
+                    "SELECT verdict AS label, COUNT(*) AS value FROM analyses "
+                    "WHERE julianday(completed_at) >= julianday(?) GROUP BY verdict",
+                    (cutoff,),
+                )
+            ]
+        finally:
+            connection.close()
+    return {
+        **payload,
+        "distributions": {**payload["distributions"], "verdicts": rows},
+    }
+
+
 def impact_summary() -> dict[str, Any]:
     if impact_supabase_service.configured():
         payload = impact_supabase_service.impact_summary(_minimum_feedback_sample())

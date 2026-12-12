@@ -1,5 +1,10 @@
 # GreenInvest Pakistan changelog
 
+## [4.8.3] - 2026-12-12
+
+- Start a fresh recommendation chart for the hosted project. Display only
+  percentages and keep other project metrics, feedback and saved reports intact.
+
 ## [4.8.2] - 2026-12-12
 
 - Separate screening suitability from evidence confidence. Display specific

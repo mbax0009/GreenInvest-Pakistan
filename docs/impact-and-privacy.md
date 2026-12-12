@@ -69,3 +69,14 @@ There is no analytics SDK, tracking pixel, third-party cookie, or browser profil
 The token is kept in page memory only. It is not stored in local storage, cookies, or the address. Locking or refreshing the page removes it. CSV cells beginning with spreadsheet formula characters are escaped before export.
 
 If the device is offline, a pending calculation event is retried when connectivity returns. Optional feedback is confirmed only after it reaches the owner; a failed feedback submission remains visibly unsent rather than being counted as centrally received.
+
+## Public recommendation chart
+
+The hosted project starts its public recommendation percentages at the UTC
+timestamp in `GREENINVEST_PUBLIC_VERDICTS_SINCE` in `vercel.json`. The denominator
+is all analyses recorded from that instant, including the boundary. Before the
+first new outcome the chart displays a waiting message. The cutoff has no
+effect on other project totals, charts, owner records, or saved reports.
+Self-hosted deployments without a cutoff use their whole history. The central
+adapter caches the pre-cutoff counts per worker. Restart workers if deleting
+or correcting historical records.

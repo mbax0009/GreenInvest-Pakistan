@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="GreenInvest version 4.8.2" src="https://img.shields.io/badge/GreenInvest-v4.8.2-0E7658?style=flat-square">
+  <img alt="GreenInvest version 4.8.3" src="https://img.shields.io/badge/GreenInvest-v4.8.3-0E7658?style=flat-square">
   <img alt="Built for Pakistan" src="https://img.shields.io/badge/built_for-Pakistani_homes_%26_businesses-F3C969?style=flat-square">
   <img alt="Next.js interface" src="https://img.shields.io/badge/Next.js-16-10251F?style=flat-square&logo=next.js&logoColor=white">
   <img alt="FastAPI calculation service" src="https://img.shields.io/badge/FastAPI-0.141-0E7658?style=flat-square&logo=fastapi&logoColor=white">
@@ -227,8 +227,8 @@ Docker remains the easiest isolated production-style option. It builds the
 premium web interface and starts the calculation service together:
 
 ```terminal
-docker build --pull -t greeninvest-pakistan:4.8.2 .
-docker run --rm -p 8000:8000 greeninvest-pakistan:4.8.2
+docker build --pull -t greeninvest-pakistan:4.8.3 .
+docker run --rm -p 8000:8000 greeninvest-pakistan:4.8.3
 ```
 
 Open [http://localhost:8000](http://localhost:8000).

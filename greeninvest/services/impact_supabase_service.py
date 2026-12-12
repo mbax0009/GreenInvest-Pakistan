@@ -7,6 +7,8 @@ import os
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
+from functools import lru_cache
 from typing import Any
 
 
@@ -118,6 +120,31 @@ def impact_summary(minimum_sample: int) -> dict[str, Any]:
     if not isinstance(result, dict):
         raise ImpactStorageError("Central impact summary has an invalid shape.")
     return result
+
+
+def previous_verdicts(cutoff: str) -> Counter[str]:
+    return _previous_verdicts(_base_url(), cutoff)
+
+
+@lru_cache(maxsize=2)
+def _previous_verdicts(base_url: str, cutoff: str) -> Counter[str]:
+    """Count only the closed historical window, once per store per worker."""
+    if base_url != _base_url():
+        raise ImpactStorageError("Central impact store changed.")
+    counts: Counter[str] = Counter()
+    offset = 0
+    while True:
+        rows = _request(
+            "greeninvest_impact_analyses?select=verdict"
+            f"&completed_at=lt.{quote_filter(cutoff)}"
+            f"&order=completed_at,analysis_hash&limit=500&offset={offset}"
+        )
+        if not isinstance(rows, list):
+            raise ImpactStorageError("Historical outcomes could not be read.")
+        counts.update(row["verdict"] for row in rows)
+        if len(rows) < 500:
+            return counts
+        offset += len(rows)
 
 
 def owner_feedback(

@@ -58,7 +58,7 @@ function DistributionCard({ title, description, rows, expectedLabels, empty = "N
         outcome && rowPercent > 99.9 && rowPercent < 100 ? ">99.9" :
         outcome ? Number(rowPercent.toFixed(1)) : Math.round(rowPercent);
       return <div className="impact-bar" role="img" key={row.label} aria-label={`${outcomeLabel(row.label)}: ${percent} percent`}>
-        <div><span>{outcomeLabel(row.label)}</span><b>{outcome && <>{number(row.value)} · </>}{percent}%</b></div>
+        <div><span>{outcomeLabel(row.label)}</span><b>{percent}%</b></div>
         <i><span style={{ width: `${rowPercent}%` }} /></i>
       </div>;
     })}</div> : <p className="impact-empty">{empty}</p>}
@@ -147,7 +147,7 @@ export function ImpactDashboard() {
 
     <div className="atlas-impact-section-heading"><span>02 / Decisions & feedback</span><h2>What the records tell us.</h2><p>Recommendation shares and optional responses, with each measure kept in context.</p></div>
     <section className="impact-grid" aria-label="Analysis distributions">
-      <DistributionCard title="Recommendation outcomes" description="All recorded calculations, including earlier versions. Needs review includes conditional, uncertain and incomplete assessments." rows={data.distributions.verdicts} expectedLabels={["INSTALL", "CONDITIONAL", "DO NOT INSTALL"]} />
+      <DistributionCard title="Recommendation outcomes" description="Share of recommendations since the latest screening update. Needs review includes conditional, uncertain and incomplete assessments." rows={data.distributions.verdicts} expectedLabels={["INSTALL", "CONDITIONAL", "DO NOT INSTALL"]} empty="Percentages will appear after the first new recommendation." />
       <DistributionCard title="Residential and commercial" description="Property categories are grouped to avoid exposing small individual profiles." rows={data.distributions.customer_segments} />
       <DistributionCard title="Cities represented" description="Percentage within the most represented selected cities. No street address or location tracking is collected." rows={data.distributions.cities} />
       <DistributionCard title="Selected solar capacity" description={`${number(totals.selected_solar_kw)} kW across selected plans, grouped by capacity share.`} rows={data.distributions.solar_capacity_bands} />

@@ -1,7 +1,7 @@
 {
   "name": "@greeninvest/web",
   "private": true,
-  "version": "4.8.2",
+  "version": "4.8.3",
   "scripts": {
     "dev": "node ../scripts/prepare-brand.mjs && next dev",
     "build": "node ../scripts/prepare-brand.mjs && next build",

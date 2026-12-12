@@ -728,11 +728,11 @@ def create_impact_feedback(request: ImpactFeedbackRequest) -> dict[str, Any]:
 
 @app.get("/api/impact/summary")
 def get_impact_summary() -> dict[str, Any]:
-    from greeninvest.services.impact_service import impact_summary
+    from greeninvest.services.impact_service import public_impact_summary
     from greeninvest.services.impact_supabase_service import ImpactStorageError
 
     try:
-        return impact_summary()
+        return public_impact_summary()
     except ImpactStorageError as error:
         raise HTTPException(status_code=503, detail=str(error)) from error
 
