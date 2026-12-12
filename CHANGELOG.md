@@ -1,5 +1,10 @@
 # GreenInvest Pakistan changelog
 
+## [4.8.1] - 2026-12-12
+
+- Pin Next.js 16.4.5 for the shared web and Windows interface.
+- Keep the appliance planner and December price catalogue from 4.8.0.
+
 ## [4.8.0] - 2026-12-12
 
 - Connect the shared web and Windows calculator to the detailed appliance

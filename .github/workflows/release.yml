@@ -1,6 +1,7 @@
 name: Release packages
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - "v*"
@@ -10,6 +11,7 @@ permissions:
 
 jobs:
   windows-desktop:
+    if: startsWith(github.ref, 'refs/tags/v')
     name: Build Windows desktop package
     runs-on: windows-latest
     timeout-minutes: 40
@@ -17,16 +19,14 @@ jobs:
       - name: Check out tagged source
         uses: actions/checkout@v6
 
+      - name: Enable pinned pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 20
-
-      - name: Enable pnpm
-        shell: pwsh
-        run: |
-          corepack enable
-          corepack prepare pnpm@10.13.1 --activate
+          node-version: 24
+          cache: pnpm
 
       - name: Set up Python
         uses: actions/setup-python@v6

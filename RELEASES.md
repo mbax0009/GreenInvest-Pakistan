@@ -1,8 +1,8 @@
 # Windows releases and verification
 
-## GreenInvest 4.8.0
+## GreenInvest 4.8.1
 
-The [release page](https://github.com/mbax0009/GreenInvest-Pakistan/releases/tag/v4.8.0)
+The [release page](https://github.com/mbax0009/GreenInvest-Pakistan/releases/tag/v4.8.1)
 provides the portable Windows application, application source and verification
 hashes. Use the instructions below to check the downloaded archive.
 

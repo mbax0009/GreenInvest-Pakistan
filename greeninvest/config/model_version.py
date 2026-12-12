@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-APPLICATION_VERSION = "4.8.0"
+APPLICATION_VERSION = "4.8.1"
 MODEL_VERSION = "3.1.3-screening"
 MODEL_SCHEMA_VERSION = "3.0"
 TARIFF_SCHEMA_VERSION = "4.0"
