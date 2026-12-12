@@ -1,0 +1,132 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greeninvest-pakistan"
+version = "4.8.0"
+description = "Explainable consumer solar, battery, inverter, and bill screening for Pakistan"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+keywords = ["solar", "battery", "fastapi", "nextjs", "pakistan", "energy", "decision-support"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "fastapi==0.141.1",
+    "uvicorn==0.52.1",
+    "pandas==3.0.1",
+    "numpy==2.3.5",
+]
+
+[project.scripts]
+greeninvest-desktop = 'greeninvest.desktop:main'
+greeninvest-server = "greeninvest.api.run:main"
+greeninvest-analyze = "greeninvest.cli.analysis:main"
+greeninvest-battery-summary = "greeninvest.cli.battery_analysis:main"
+greeninvest-battery-break-even = "greeninvest.cli.battery_break_even_cost:main"
+greeninvest-tariff-break-even = "greeninvest.cli.break_even_tariff_analysis:main"
+greeninvest-generate-scenarios = "greeninvest.cli.generate_scenarios:main"
+greeninvest-portfolio-uncertainty = "greeninvest.cli.monte_carlo_simulation:main"
+greeninvest-rank-options = "greeninvest.cli.optimization_analysis:main"
+greeninvest-pricing-impact = "greeninvest.cli.pricing_impact_analysis:main"
+greeninvest-quality-check = "greeninvest.cli.quality_check:main"
+greeninvest-sensitivity = "greeninvest.cli.sensitivity_analysis:main"
+greeninvest-migrate-costs = "greeninvest.cli.migrate_default_costs:main"
+greeninvest-migrate-city-profiles = "greeninvest.cli.migrate_city_monthly_profiles:main"
+
+[project.optional-dependencies]
+legacy = [
+    "streamlit==1.59.2",
+    "plotly==6.9.0",
+    "pyarrow==24.0.0",
+]
+dev = [
+    "pytest==9.0.3",
+    "ruff==0.12.4",
+    "mypy==1.17.0",
+    "httpx==0.28.1",
+    "streamlit==1.59.2",
+    "plotly==6.9.0",
+    "pyarrow==24.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [
+    ".agents",
+    ".codex",
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "outputs",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+no_implicit_optional = true
+exclude = "^(outputs|\\.venv)/"
+
+[[tool.mypy.overrides]]
+module = ["pandas", "pandas.*", "plotly", "plotly.*"]
+ignore_missing_imports = true
+
+# These four legacy boundaries validate values at runtime but currently expose
+# narrower inferred local types than their dynamic data paths. Keep exceptions
+# exact and module-scoped; do not replace them with a blanket ignore_errors.
+[[tool.mypy.overrides]]
+module = "greeninvest.services.cost_catalogue_service"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "greeninvest.cli.migrate_default_costs"
+disable_error_code = ["assignment"]
+
+[[tool.mypy.overrides]]
+module = "greeninvest.services.candidate_service"
+disable_error_code = ["assignment", "index"]
+
+[[tool.mypy.overrides]]
+module = "greeninvest.cli.pricing_impact_analysis"
+disable_error_code = ["arg-type"]
+
+[tool.setuptools.packages.find]
+include = ["greeninvest*", "legacy*"]
+
+[tool.setuptools.package-data]
+greeninvest = ["ui/*.css"]
+
+[tool.vercel]
+entrypoint = "src.index:app"
+
+# The application middleware supplies response headers only; vercel.json mirrors
+# those headers for CDN assets. Promote the static export even with middleware
+# present, keeping the Python function small rather than dropping the frontend.
+[tool.vercel.fastapi.static]
+cdn = true
+exclude = true

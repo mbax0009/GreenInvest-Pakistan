@@ -1,0 +1,73 @@
+name: Bug report
+description: Report a reproducible product, calculation, or deployment problem using synthetic data.
+title: "[Bug]: "
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve GreenInvest. Do not upload real electricity bills, addresses, account numbers, credentials, or installer documents.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Homepage and navigation
+        - Guided recommendation
+        - Installer quote check
+        - Tariff or bill calculation
+        - Battery and backup
+        - Pricing catalogue
+        - Saved plan or export
+        - Deployment or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and why it appears incorrect.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Use synthetic values and include the smallest reliable sequence.
+      placeholder: |
+        1. Open …
+        2. Enter synthetic value …
+        3. Select …
+        4. Observe …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v4.3.0 or commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, browser, local source/Docker/hosted deployment, and Python or Node version when relevant
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I used synthetic data and removed personal information and credentials.
+          required: true
+        - label: This is not a private security vulnerability.
+          required: true

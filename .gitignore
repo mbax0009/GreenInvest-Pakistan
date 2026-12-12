@@ -1,5 +1,61 @@
-*.zip
-*.exe
-.superdesign/
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+.build/
+dist/
+.mypy_cache/
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytest-*/
+.test-tmp*/
+
+# JavaScript and browser tests
+node_modules/
+.next/
+frontend/.next/
+frontend/out/
+public/
+.vercel/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Generated application and research outputs
+outputs/
+.superdesign/tmp/
+*.prof
+*.heap
+*.tmp
+*.log
+debug.log
+
+# Secrets and private consumer data
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+private/
+consumer-data/
+saved-plans/
+
+# Editors and operating systems
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
+
+# Local archives
+GreenInvest-clean.zip
+GreenInvest-source.zip
+GreenInvest-*-source.zip

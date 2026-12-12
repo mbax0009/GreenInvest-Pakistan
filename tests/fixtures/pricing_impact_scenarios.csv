@@ -1,0 +1,4 @@
+fixture_id,city,customer_type,average_monthly_kwh,current_bill_pkr,budget_pkr,backup_required
+household-lahore,Lahore,Household,600,33000,1500000,False
+backup-rawalpindi,Rawalpindi/Islamabad,Household,1100,70000,3000000,True
+office-karachi,Karachi,Office,3000,190000,7500000,False

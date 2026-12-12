@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest==9.0.3
+ruff==0.12.4
+mypy==1.17.0
+httpx==0.28.1
+streamlit==1.59.2
+plotly==6.9.0
+pyarrow==24.0.0

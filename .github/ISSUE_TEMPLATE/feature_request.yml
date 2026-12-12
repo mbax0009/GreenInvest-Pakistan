@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a consumer, model, evidence, accessibility, or deployment improvement.
+title: "[Feature]: "
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Consumer problem
+      description: What decision or workflow is currently difficult?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the result, not only a preferred implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or references
+      description: Link authoritative tariff, engineering, accessibility, or policy sources when relevant.
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risks and tradeoffs
+      description: Consider consumer misunderstanding, privacy, performance, model scope, and backward compatibility.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope confirmation
+      options:
+        - label: This request does not include personal consumer data.
+          required: true
+        - label: I understand GreenInvest is a screening model, not final engineering advice.
+          required: true

@@ -1,5 +1,42 @@
 # GreenInvest Pakistan changelog
 
+## [4.8.0] - 2026-12-12
+
+- Connect the shared web and Windows calculator to the detailed appliance
+  model. Add rooms, seasonal schedules, time of use, surge, backup priorities
+  and future additions. Preserve bill estimates when switching input methods.
+- Recheck 870 listings on Solar Panel Prices and SolarPrice.pk. Listed PKR
+  amounts were unchanged. The current importer clears 11 unsupported capacity
+  and unit-rate values on excluded listings.
+- Reuse source-balanced price calculations, stream monthly billing rows,
+  defer report code and load product details only for component selection.
+- Handle unavailable storage, invalid drafts and unreadable reports. Export
+  unavailable payback values as JSON null so plans reopen in the browser.
+- Publish the full application source together with build and test instructions.
+
+
+## [4.7.2] - 2026-10-18
+
+### Fixed
+
+- Select real PV and hybrid inverter models from the dated equipment price
+  snapshot, including listed capacities missed by the former fixed size ladder.
+  Match the inverter class and known household phase; exclude unsuitable output.
+- Correct derived inverter ratings in the snapshot: retain explicit output watts,
+  exclude kVA/PV-input ambiguities and charge-controller/class conflicts. Keep
+  original supplier prices and observation dates.
+- Charge actual whole-unit listing prices for market-average and price-band
+  modes. Keep selected models, manual rates and exact quotation overrides.
+- Use clearly labelled, low-confidence extrapolation only when no reasonably
+  close compatible capacity exists. Large arrays use whole listed units with
+  explicit parallel-operation verification requirements.
+- Show unavailable storage cost-per-kWh values without crashing the battery
+  report when a selected backup battery shifts no everyday energy.
+- Keep model, quantity, capacity and price evidence aligned throughout candidate
+  evaluation, backup ladders and report downloads. Show the selected model and
+  source listing in the result. Version the model as `3.1.3-screening`.
+
+
 Product-facing release history for the official live calculator and standalone
 Windows application. Downloadable files and integrity information are published
 on the [release page](https://github.com/mbax0009/GreenInvest-Pakistan/releases).

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "pnpm install --frozen-lockfile && pnpm build && node scripts/prepare-vercel-public.mjs",
+  "regions": ["bom1"],
+  "env": {
+    "GREENINVEST_PUBLIC_MODE": "1",
+    "GREENINVEST_SERVERLESS": "1",
+    "GREENINVEST_MEMORY_PROFILE": "lean",
+    "GREENINVEST_CALCULATION_WORKERS": "1",
+    "GREENINVEST_MAX_ACTIVE_JOBS": "2",
+    "GREENINVEST_MAX_COMPLETED_JOBS": "1",
+    "GREENINVEST_MAX_RESULT_CACHE": "1",
+    "GREENINVEST_JOB_TTL_SECONDS": "600",
+    "GREENINVEST_RESULT_TTL_SECONDS": "900"
+  },
+  "functions": {
+    "src/index.py": {
+      "maxDuration": 300,
+      "includeFiles": "data/**",
+      "excludeFiles": "{tests/**,docs/**,legacy/**,pages/**,outputs/**,.superdesign/**,frontend/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/calculator", "destination": "/calculator/index.html" },
+    { "source": "/calculator/", "destination": "/calculator/index.html" },
+    { "source": "/impact", "destination": "/impact/index.html" },
+    { "source": "/impact/", "destination": "/impact/index.html" },
+    { "source": "/owner/impact", "destination": "/owner/impact/index.html" },
+    { "source": "/owner/impact/", "destination": "/owner/impact/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

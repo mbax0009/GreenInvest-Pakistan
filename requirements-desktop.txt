@@ -1,0 +1,5 @@
+# Direct dependency source for maintainers. Public Windows releases install
+# the complete hash-locked graph in pylock.desktop.toml.
+-r requirements.txt
+PySide6==6.11.2
+pyinstaller==6.21.0

@@ -1,0 +1,1 @@
+"""Vercel application entrypoint package."""

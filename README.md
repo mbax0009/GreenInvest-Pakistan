@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <img alt="GreenInvest 4.7.1" src="https://img.shields.io/badge/release-4.7.1-0E7658?style=flat-square">
+  <img alt="GreenInvest 4.8.0" src="https://img.shields.io/badge/release-4.8.0-0E7658?style=flat-square">
   <img alt="Pakistan-specific screening" src="https://img.shields.io/badge/market-Pakistan-F3C969?style=flat-square&labelColor=10251F">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-1A7782?style=flat-square&logo=windows&logoColor=white">
   <img alt="Standalone Windows application" src="https://img.shields.io/badge/desktop-standalone-B7F43B?style=flat-square&labelColor=10251F">
@@ -84,6 +84,20 @@ Sensitivity and Monte Carlo run only when you choose to start them.
   <img src="assets/my-decision-inputs.png" alt="GreenInvest's six-chapter guided calculator with one chapter menu and a focused property form" width="100%">
 </p>
 
+## Build a household inventory
+
+Open **Electricity use → Appliances**. Add each device to a room, check the
+wattage and adjust the working days, hours, active months and time of use.
+Try separate rows for an AC in the lounge and one in a bedroom. The chart
+shows how your household demand changes over the year.
+
+Select devices to keep on during outages, then enable backup in **Design
+limits**. Set simultaneous running and starting counts for motor loads and
+review your power needs before calculating. Your bill-based estimate stays
+available when you switch tabs.
+
+![Room-by-room appliance planner with a daily fan schedule](assets/appliances.png)
+
 ## Equipment prices that fit your purchase
 
 In the **Equipment pricing** chapter, choose the option that suits you:
@@ -95,7 +109,7 @@ In the **Equipment pricing** chapter, choose the option that suits you:
   brand, model or capacity, select a compatible component, or enter your own
   price per watt, kW or kWh.
 
-The current snapshot was observed on **9 October 2026**, using
+The current snapshot was observed on **12 December 2026**, using
 [Solar Panel Prices](https://solarpanelprices.pk/) and
 [SolarPrice.pk](https://www.solarprice.pk/). It works offline in the Windows
 application. Confirm stock, warranties, compatibility and the complete payable
@@ -216,7 +230,7 @@ warranties, utility treatment and complete payable bill.
 
 | Resource | Official location |
 | --- | --- |
-| Current release | [GreenInvest Pakistan 4.7.1](https://github.com/mbax0009/GreenInvest-Pakistan/releases/latest) |
+| Current release | [GreenInvest Pakistan 4.8.0](https://github.com/mbax0009/GreenInvest-Pakistan/releases/latest) |
 | Consumer tariff reference | [2026 residential, commercial, and industrial schedule](TARIFFS.md) |
 | Windows verification | [Installation and SHA-256 instructions](RELEASES.md) |
 | Product support | [Support guide](SUPPORT.md) |
@@ -233,15 +247,16 @@ public GitHub issue.
 - [Pakistan Energy Simulator](https://github.com/mbax0009/Pakistan-Energy-Simulator) — utility-scale solar, wind and wave resource modelling, project economics and uncertainty analysis.
 - [Muhammad Bin Asad's portfolio](https://mbax0009.github.io/) — product background, project context and selected engineering work.
 
-## Product ownership
+## Application source
 
-GreenInvest Pakistan is independently owned. This public repository provides
-official documentation and compiled releases; it does not publish the
-proprietary calculation model, ranking rules, pricing catalogue, private data
-or internal operating tools. Use of the compiled application is governed by
-the [GreenInvest Pakistan use and distribution notice](LICENSE.md). Bundled
-open-source components retain their respective licences and recipient rights,
-documented in [third-party notices](THIRD-PARTY-NOTICES.md).
+The complete calculator, pricing snapshot, model, desktop packaging, server,
+tests and deployment guides are available here. Start with the
+[developer guide](DEVELOPMENT.md), [calculation methodology](docs/methodology.md)
+and [price sources](docs/EQUIPMENT-PRICING.md). The source snapshot excludes
+private Git history, account credentials, operational data and design-tool state.
+
+GreenInvest retains its existing [use and distribution notice](LICENSE.md).
+Third-party components retain their [separate licence terms](THIRD-PARTY-NOTICES.md).
 
 ---
 

@@ -8,6 +8,14 @@
 - Public project-impact pages show aggregates, not individual responses.
 - Written feedback is optional and should never contain identifying details.
 
+## Appliance details
+
+The appliance draft stays in browser storage when available. With Appliances
+selected, the hosted calculator sends the list, including room labels and notes,
+to the calculation service. Configuration and saved-plan downloads include
+these fields. Keep personal information out of labels and notes. The anonymous
+impact event excludes the appliance inventory.
+
 ## Information used for a calculation
 
 GreenInvest processes the decision inputs entered in the calculator, such as

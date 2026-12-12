@@ -1,0 +1,23 @@
+record_id,equipment_type,pricing_mode,technology,size_exact,size_min,size_max,size_unit,fixed_cost_pkr,cost_per_unit_pkr,total_cost_pkr,architecture_premium_pkr,effective_date,source,confidence,active,region,notes
+SOLAR-EXACT-001,solar_system,exact,standard,1,,,kW,0,0,157500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-002,solar_system,exact,standard,2,,,kW,0,0,262500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-003,solar_system,exact,standard,3,,,kW,0,0,367500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-004,solar_system,exact,standard,4,,,kW,0,0,420000,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-005,solar_system,exact,standard,5,,,kW,0,0,577500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-006,solar_system,exact,standard,6,,,kW,0,0,682500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-007,solar_system,exact,standard,7,,,kW,0,0,892500,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-008,solar_system,exact,standard,8,,,kW,0,0,945000,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-009,solar_system,exact,standard,10,,,kW,0,0,1260000,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-010,solar_system,exact,standard,15,,,kW,0,0,1470000,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-EXACT-011,solar_system,exact,standard,20,,,kW,0,0,1890000,0,2026-07-19,Controlled pricing-impact fixture,Medium,Yes,Pakistan,Five-percent solar price increase
+SOLAR-RANGE-001,solar_system,range,commercial,,21,40,kW,0,89250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Five-percent solar price increase
+SOLAR-RANGE-002,solar_system,range,commercial,,41,60,kW,0,89250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Five-percent solar price increase
+SOLAR-RANGE-003,solar_system,range,commercial,,61,100,kW,0,89250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Five-percent solar price increase
+BATTERY-001,battery,range,LiFePO4,,2.5,20,kWh,0,86250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Fifteen-percent battery price increase
+BATTERY-002,battery,range,LiFePO4,,25,100,kWh,0,86250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Fifteen-percent battery price increase
+BATTERY-003,battery,range,LiFePO4,,105,200,kWh,0,86250,,0,2026-07-19,Controlled pricing-impact fixture,Low,Yes,Pakistan,Fifteen-percent battery price increase
+PV-INV-001,pv_inverter,range,standard,,1,100,kW,0,35000,,0,2026-07-19,GreenInvest screening allowance,Low,Yes,Pakistan,Unchanged control
+BAT-INV-001,battery_inverter,range,standard,,1,100,kW,0,35000,,0,2026-07-19,GreenInvest screening allowance,Low,Yes,Pakistan,Unchanged control
+HYBRID-001,single_hybrid,range,standard,,1,100,kW,0,50000,,0,2026-07-19,GreenInvest screening allowance,Low,Yes,Pakistan,Unchanged control
+AC-COUPLED-001,ac_coupled,range,standard,,1,100,kW,0,0,,100000,2026-07-19,GreenInvest screening allowance,Low,Yes,Pakistan,Unchanged control
+MODULAR-HYBRID-001,modular_hybrid,range,standard,,1,100,kW,0,0,,150000,2026-07-19,GreenInvest screening allowance,Low,Yes,Pakistan,Unchanged control

@@ -1,0 +1,271 @@
+/* Accessibility hardening layer.
+   These selectors intentionally load after the visual theme so text/background
+   pairs remain readable even when Streamlit injects or reorders base styles. */
+
+:root {
+  --gi-muted: #4b6056;
+  --gi-dark-readable: #c9d9d1;
+  --gi-dark-strong: #f9fcfa;
+  --gi-focus: #f3c969;
+}
+
+/* Home: pin every dark section and its foreground instead of relying on
+   inherited colors. This prevents the ivory/white collision shown in preview. */
+.gi-home-shell,
+.gi-home-shell .gi-home-nav,
+.gi-home-shell .gi-home-hero,
+.gi-evidence-band,
+.gi-home-footer {
+  background-color: #062920 !important;
+  color: var(--gi-dark-strong) !important;
+}
+
+.gi-home-shell .gi-home-brand,
+.gi-home-shell .gi-home-brand:visited,
+.gi-home-footer .gi-home-brand,
+.gi-home-footer .gi-home-brand:visited,
+.gi-home-shell .gi-home-brand b,
+.gi-home-footer .gi-home-brand b,
+.gi-home-hero h1,
+.gi-evidence-band h2,
+.gi-evidence-grid b {
+  color: var(--gi-dark-strong) !important;
+}
+
+.gi-home-brand small,
+.gi-home-hero-copy > p,
+.gi-home-hero-actions > span small,
+.gi-home-question-head,
+.gi-home-question-card > p,
+.gi-home-footer p {
+  color: var(--gi-dark-readable) !important;
+  opacity: 1 !important;
+}
+
+.gi-home-nav-links a,
+.gi-home-nav-links a:visited {
+  color: #d9e5df !important;
+}
+
+.gi-home-nav-links a:hover,
+.gi-home-nav-links a:focus-visible {
+  color: #ffffff !important;
+}
+
+.gi-home-nav-links .gi-home-nav-cta,
+.gi-home-nav-links .gi-home-nav-cta:visited,
+.gi-home-primary-action,
+.gi-home-primary-action:visited {
+  background: #b7f34a !important;
+  border-color: #b7f34a !important;
+  color: #062920 !important;
+  opacity: 1 !important;
+}
+
+.gi-home-nav-links .gi-home-nav-cta:hover,
+.gi-home-primary-action:hover {
+  background: #cbff6a !important;
+  border-color: #cbff6a !important;
+  color: #041f18 !important;
+}
+
+.gi-home-kicker,
+.gi-home-hero h1 em,
+.gi-home-question-answer strong {
+  color: #b7f34a !important;
+}
+
+.gi-home-hero-actions > span b,
+.gi-home-question-answer span,
+.gi-home-section-index.light {
+  color: #f3c969 !important;
+}
+
+.gi-home-question-card {
+  background: rgba(18, 61, 51, 0.92) !important;
+  border-color: rgba(201, 217, 209, 0.32) !important;
+}
+
+.gi-evidence-grid span {
+  background: #123d33 !important;
+  border-color: #345f53 !important;
+}
+
+.gi-home-main,
+.gi-home-process,
+body:has(.gi-home-shell) div[data-testid="column"] {
+  color: #102b22 !important;
+}
+
+.gi-home-section-heading p,
+.gi-path-card p,
+.gi-process-grid article p {
+  color: #4b6056 !important;
+}
+
+/* Calculator navigation and context on the dark rail. */
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"],
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] > div:first-child {
+  background-color: #062920 !important;
+}
+
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] p,
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] label,
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] small {
+  color: #c9d9d1 !important;
+  opacity: 1 !important;
+}
+
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] a,
+body:not(:has(.gi-home-shell)) [data-testid="stSidebar"] button {
+  color: #f9fcfa;
+}
+
+.gi-journey-context p {
+  color: #d8e4de !important;
+  opacity: 1 !important;
+}
+
+/* The visible tariff disclosure gives consumers the exact schedule used. */
+.gi-tariff-brief {
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border: 1px solid #b9cbc1;
+  border-radius: 14px;
+  background: #fffefa;
+  color: #102b22;
+}
+
+.gi-tariff-brief summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.82rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  background: #e9f5ee;
+  color: #0b3428;
+  font-weight: 760;
+}
+
+.gi-tariff-brief summary::-webkit-details-marker {
+  display: none;
+}
+
+.gi-tariff-brief summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #0e7658;
+  font-size: 1.15rem;
+}
+
+.gi-tariff-brief[open] summary::after {
+  content: "−";
+}
+
+.gi-tariff-brief summary b {
+  color: #0e7658;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gi-tariff-brief-copy,
+.gi-tariff-note {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  color: #41584d !important;
+  line-height: 1.55;
+}
+
+.gi-tariff-table-wrap {
+  overflow-x: auto;
+  padding: 0 1rem;
+}
+
+.gi-tariff-brief table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #102b22;
+  font-size: 0.9rem;
+}
+
+.gi-tariff-brief th,
+.gi-tariff-brief td {
+  padding: 0.64rem 0.72rem;
+  border-bottom: 1px solid #d8e2dc;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.gi-tariff-brief th {
+  background: #123d33;
+  color: #ffffff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gi-tariff-brief tbody tr:nth-child(even) {
+  background: #f3f6f2;
+}
+
+.gi-tariff-note {
+  font-size: 0.82rem;
+}
+
+/* Streamlit fields: disabled controls and placeholders must remain legible. */
+body:not(:has(.gi-home-shell)) [data-testid="stWidgetLabel"] p,
+body:not(:has(.gi-home-shell)) label,
+body:not(:has(.gi-home-shell)) .stMarkdown p {
+  opacity: 1;
+}
+
+body:not(:has(.gi-home-shell)) input::placeholder,
+body:not(:has(.gi-home-shell)) textarea::placeholder {
+  color: #5b7065 !important;
+  opacity: 1 !important;
+}
+
+body:not(:has(.gi-home-shell)) input:disabled,
+body:not(:has(.gi-home-shell)) textarea:disabled,
+body:not(:has(.gi-home-shell)) button:disabled,
+body:not(:has(.gi-home-shell)) [aria-disabled="true"] {
+  color: #40564b !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #40564b !important;
+}
+
+body:not(:has(.gi-home-shell)) input:disabled,
+body:not(:has(.gi-home-shell)) textarea:disabled {
+  background: #e7ece8 !important;
+  border-color: #aabbb2 !important;
+}
+
+/* A single high-visibility keyboard focus treatment across both experiences. */
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--gi-focus) !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 640px) {
+  .gi-tariff-brief summary {
+    align-items: flex-start;
+  }
+
+  .gi-tariff-brief summary b {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .gi-home-shell,
+  .gi-evidence-band,
+  .gi-home-footer,
+  .gi-home-nav-cta,
+  .gi-home-primary-action,
+  .gi-tariff-brief {
+    border: 1px solid CanvasText !important;
+  }
+}

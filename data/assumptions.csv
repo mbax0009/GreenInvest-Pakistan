@@ -1,0 +1,15 @@
+assumption_set_version,category,name,value,unit,scope,region,effective_date,source,confidence,rationale
+screening-assumptions-2026-07-27,solar,orientation_loss,1,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Placeholder until roof geometry is measured
+screening-assumptions-2026-07-27,solar,shading_loss,3,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Allowance with no site survey
+screening-assumptions-2026-07-27,solar,soiling_loss,2,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Allowance with no cleaning history
+screening-assumptions-2026-07-27,solar,wiring_loss,2,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Electrical screening allowance
+screening-assumptions-2026-07-27,solar,inverter_loss,4,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Conversion screening allowance
+screening-assumptions-2026-07-27,solar,mismatch_loss,2,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Module mismatch screening allowance
+screening-assumptions-2026-07-27,solar,availability_loss,1,percent,default,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Downtime screening allowance
+screening-assumptions-2026-07-27,solar,panel_area_allowance,5.5,m2_per_kW,entered usable roof area,Global,2026-07-27,GreenInvest screening assumption,Low,Area allowance only; installer layout shading access and structure remain required
+screening-assumptions-2026-07-27,finance,discount_rate,10,percent,Base preset,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Illustrative central screening assumption
+screening-assumptions-2026-07-27,finance,tariff_escalation,5,percent_per_year,Base preset,Pakistan,2026-07-27,GreenInvest screening assumption,Low,Illustrative scenario and not a forecast
+screening-assumptions-2026-07-27,battery,round_trip_efficiency,90,percent,default,Global,2026-07-27,GreenInvest screening assumption,Low,User-adjustable screening assumption
+screening-assumptions-2026-07-27,battery,usable_depth,80,percent,default,Global,2026-07-27,GreenInvest screening assumption,Low,User-adjustable screening assumption
+screening-assumptions-2026-07-27,battery,outage_reserve,20,percent,default,Global,2026-07-27,GreenInvest screening assumption,Low,Reserved capacity excluded from routine shifting
+screening-assumptions-2026-07-27,carbon,grid_emissions_factor,0.5,kg_CO2e_per_kWh,operational displacement,Pakistan,2026-07-27,GreenInvest screening placeholder; replace with an authoritative published factor,Low,Carbon result is qualified and must not be treated as a verified inventory

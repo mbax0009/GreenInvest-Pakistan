@@ -1,0 +1,26 @@
+{
+  "name": "greeninvest-pakistan",
+  "private": true,
+  "version": "4.8.0",
+  "scripts": {
+    "dev": "pnpm --filter @greeninvest/web dev",
+    "build": "pnpm --filter @greeninvest/web build",
+    "lint:web": "pnpm --filter @greeninvest/web lint",
+    "test": "pnpm build && node tests/browser/run-tests.mjs",
+    "test:browser": "pnpm build && node tests/browser/run-tests.mjs",
+    "capture:docs": "node tests/browser/capture-evidence.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.61.1"
+  },
+  "packageManager": "pnpm@10.13.1",
+  "pnpm": {
+    "overrides": {
+      "sharp": "0.35.5",
+      "source-map-js": "1.2.2"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

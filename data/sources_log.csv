@@ -1,0 +1,6 @@
+dataset,version,last_reviewed,source_name,source_url,effective_date,confidence,notes
+city_pvout,city-pvout-legacy-reviewed-2026-07-17,2026-07-17,Global Solar Atlas 2.0 / legacy GreenInvest city resource compilation,https://globalsolaratlas.info/download/pakistan/,Unknown,Mixed,"Original records distinguish direct and interpolated values but have no retrieval date; Global Solar Atlas works are CC BY 4.0 and require attribution"
+default_costs,default-costs-legacy-c-2026-07-17,2026-07-17,Legacy GreenInvest reference cost curve,,Unknown,C,Not a current market quotation; user installer quote controls selected-plan cost
+default_costs,editable-default-costs-catalogue-v2-large-systems,2026-08-27,GreenInvest scaled procurement screening model,,2026-08-27,Medium,"Explicit cost anchors through 4 MW solar, 100 MWh storage, 4 MW PV inverters and 6 MW battery inverters; restrained volume savings are maintained assumptions, not supplier quotations"
+illustrative_tariff,tariff-illustrative-2026-07-17,2026-07-17,Legacy GreenInvest default,,Not verified,Unverified,Replace with bill-specific import and export rates
+screening_assumptions,screening-assumptions-2026-07-17,2026-07-17,GreenInvest screening defaults,,2026-07-17,Screening,Visible and user-adjustable in detailed mode

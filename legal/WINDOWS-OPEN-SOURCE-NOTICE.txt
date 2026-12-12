@@ -1,0 +1,64 @@
+GreenInvest Pakistan Windows distribution — open-source component notice
+=======================================================================
+
+GreenInvest Pakistan's original application code, decision model, branding,
+documentation and data are not licensed under the open-source licences listed
+below. Those licences apply only to their identified third-party components.
+
+The Windows application includes:
+
+- CPython 3.13, distributed under the Python Software Foundation licence and
+  the additional historical terms reproduced in PYTHON-3.13.txt.
+- Qt 6.11.2, PySide6 6.11.2 and Shiboken6 6.11.2. GreenInvest distributes the
+  unmodified dynamically linked Qt/PySide components under the GNU Lesser
+  General Public License version 3. The complete LGPLv3 and GPLv3 texts are
+  included in this directory.
+- Qt WebEngine and Chromium-derived components. Chromium's BSD licence is
+  reproduced in CHROMIUM-BSD.txt. Additional third-party credits are embedded
+  in Qt WebEngine's bundled resources and are available with the corresponding
+  Chromium source.
+- PyInstaller and its bootloader, distributed under GPLv2-or-later with the
+  special exception reproduced in the PyInstaller licence directory.
+- The Python packages listed in THIRD-PARTY-MANIFEST.txt. Their wheel-supplied
+  licence files are copied into the adjacent package directories.
+
+Qt/PySide relinking and reverse-engineering rights
+-------------------------------------------------
+
+The application uses separate Qt, PySide6 and Shiboken shared libraries under
+_internal/PySide6 and _internal/shiboken6. A recipient may extract the ZIP and
+replace those libraries with ABI-compatible, recipient-built versions in the
+same locations. GreenInvest does not impose a contractual restriction on
+reverse engineering required to debug changes to the LGPL-covered components.
+The GreenInvest application itself is not a derivative modification of Qt and
+does not contain modified Qt/PySide library binaries.
+
+Corresponding source for the exact bundled versions
+---------------------------------------------------
+
+Qt 6.11.2 source modules:
+https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/
+
+Qt WebEngine 6.11.2 source:
+https://github.com/qt/qtwebengine/tree/v6.11.2
+
+Qt WebEngine Chromium source used by the Qt 6.11 line:
+https://github.com/qt/qtwebengine-chromium/tree/146-based/chromium
+
+Qt for Python / PySide6 and Shiboken 6.11.2 source:
+https://github.com/qtproject/pyside-pyside-setup/tree/v6.11.2
+
+Qt's LGPL compliance guidance:
+https://www.qt.io/development/open-source-lgpl-obligations
+
+If an upstream URL becomes unavailable, open a support issue at
+https://github.com/GreenInvest-Pakistan/GreenInvest-Pakistan/issues and request
+the corresponding source location for the version printed in
+RELEASE-MANIFEST.txt.
+
+No warranty
+-----------
+
+Third-party components are provided under their respective licence terms and
+without warranties beyond those terms. GreenInvest Pakistan does not claim
+ownership of those components.
