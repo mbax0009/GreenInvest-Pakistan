@@ -11,7 +11,7 @@
     "capture:docs": "node tests/browser/capture-evidence.mjs"
   },
   "devDependencies": {
-    "playwright": "1.61.1"
+    "playwright": "1.65.2"
   },
   "packageManager": "pnpm@10.13.1",
   "pnpm": {
